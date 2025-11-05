@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Timetable</title>
+  <style>
+    body {
+      background-color: #fdf6e3;   /* light cream background */
+      font-family: "Trebuchet MS", sans-serif;
+    }
+
+    h2 {
+      text-align: center;
+      color: darkblue;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 70%;
+      margin: auto;
+      border-collapse: collapse;
+      box-shadow: 2px 2px 10px gray;
+    }
+
+    th, td {
+      border: 1px solid black;
+      padding: 12px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #003366;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f2f2f2;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Inline CSS used here -->
+  <h2 style="text-decoration:underline; color:green;">My Class Timetable</h2>
+
+  <table>
+    <tr>
+      <th>Day</th>
+      <th>9-10 AM</th>
+      <th>10-11 AM</th>
+      <th>11-12 PM</th>
+    </tr>
+    <tr>
+      <td>Monday</td>
+      <td>Math</td>
+      <td>DBMS</td>
+      <td>AI</td>
+    </tr>
+    <tr>
+      <td>Tuesday</td>
+      <td>OS</td>
+      <td>Web Dev</td>
+      <td>Java</td>
+    </tr>
+    <tr>
+      <td>Wednesday</td>
+      <td colspan="3" style="color:red; font-weight:bold;">Lab Session</td> <!-- Inline CSS -->
+    </tr>
+  </table>
+
+</body>
+</html>

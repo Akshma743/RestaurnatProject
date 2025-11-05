@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Bouncing Images</title>
+<style>
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    height: 100vh;
+    background-color: pink; 
+}
+
+
+@keyframes bounce {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-40px); } 
+    100% { transform: translateY(0); }
+}
+@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+.bounce-img.rotate {
+    animation: bounce 1.2s infinite, rotate 4s linear infinite;
+}
+
+.bounce-img {
+    width: 250px; 
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+    animation: bounce 1.2s infinite; 
+    transition: transform 0.4s ease; 
+}
+
+
+.bounce-img:hover {
+    transform: translateY(-60px) scale(1.3); 
+}
+</style>
+</head>
+<body>
+<div>
+    <h1>Explore Beautiful Places Around the World </h1>
+    <p>Travel to serene mountains, vast deserts, and lush nature. Here are a few amazing places to visit and enjoy your adventures!</p>
+</div>
+   <div>
+        <img src="C:\Users\pc\Pictures\simla.jpg" class="bounce-img rotate" alt="Shimla">
+        <div class="caption">Shimla</div>
+    </div>
+
+    
+    <div>
+        <img src="C:\Users\pc\Pictures\istockphoto.jpg" class="bounce-img" alt="Desert">
+        <div class="caption">Desert</div>
+    </div>
+
+    
+    <div>
+        <img src="C:\Users\pc\Pictures\nature.jpeg" class="bounce-img" alt="Nature">
+        <div class="caption">Nature</div>
+    </div>
+</body>
+</html>

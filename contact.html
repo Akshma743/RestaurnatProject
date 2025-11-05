@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact - Delicious Bites</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">🍽️ Delicious Bites</div>
+    <nav class="main-nav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="menu.html" class="nav-link">Menu</a>
+      <a href="jobs.html" class="nav-link">Jobs</a>
+      <a href="contact.html" class="nav-link active">Contact</a>
+      <a href="about.html" class="nav-link">About</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section>
+      <h1>Contact Us</h1>
+      <p class="muted">Questions? Bookings? Send a message.</p>
+
+      <form id="contactForm" onsubmit="submitContact(event)" class="contact-form">
+        <input type="text" id="cname" placeholder="Full name" required />
+        <input type="email" id="cemail" placeholder="Email address" required />
+        <input type="tel" id="cmobile" placeholder="Mobile number" required />
+        <textarea id="cmessage" rows="5" placeholder="Your message" required></textarea>
+        <button class="btn btn-primary" type="submit">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year4"></span> Delicious Bites — All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

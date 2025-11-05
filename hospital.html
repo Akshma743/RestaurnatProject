@@ -1,0 +1,68 @@
+<html>
+<head>
+<title>Hospital Registration Form</title>
+<link rel="stylesheet" href="host.css">
+
+<script>
+function confirmSubmit() {
+    return confirm("Are you sure you want to register the patient?");
+}
+
+function showClearMessage() {
+    alert("Form has been cleared successfully!");
+}
+</script>
+</head>
+
+<body>
+
+<h1>CityCare Hospital - Patient Registration</h1>
+
+<form onsubmit="return confirmSubmit()" onreset="showClearMessage()">
+
+Patient Name: <input type="text" name="pname" placeholder="Enter patient name" required><br><br>
+
+Age: <input type="number" name="age" min="1" max="120" required><br><br>
+
+Gender:
+<input type="radio" name="gender" value="Male"> Male
+<input type="radio" name="gender" value="Female"> Female
+<input type="radio" name="gender" value="Other"> Other<br><br>
+
+Contact Number: <input type="tel" name="phone" placeholder="Enter mobile number" required><br><br>
+
+Email ID: <input type="email" name="email" placeholder="Enter email ID" required><br><br>
+
+Department:
+<select name="dept" required>
+  <option>--Select Department--</option>
+  <option>Cardiology</option>
+  <option>Neurology</option>
+  <option>Orthopedics</option>
+  <option>Dermatology</option>
+  <option>Pediatrics</option>
+</select><br><br>
+
+Doctor Preference: 
+<select name="doctor">
+  <option>--Select Doctor--</option>
+  <option>Dr. Mehta</option>
+  <option>Dr. Sharma</option>
+  <option>Dr. Patel</option>
+  <option>Dr. Gupta</option>
+</select><br><br>
+
+Address:<br>
+<textarea rows="4" cols="40" placeholder="Enter full address"></textarea><br><br>
+
+<label>
+  <input type="checkbox" required> I confirm that the above details are correct
+</label><br><br>
+
+<input type="submit" value="Register">
+<input type="reset" value="Clear">
+
+</form>
+
+</body>
+</html>

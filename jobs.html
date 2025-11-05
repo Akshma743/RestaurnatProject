@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Jobs - Delicious Bites</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">🍽️ Delicious Bites</div>
+    <nav class="main-nav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="menu.html" class="nav-link">Menu</a>
+      <a href="jobs.html" class="nav-link active">Jobs</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+      <a href="about.html" class="nav-link">About</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="jobs-section">
+      <h1>💼 Current Vacancies</h1>
+      <p class="muted">Apply online. Shortlisted candidates will be called for interview at Chandigarh, Sector 15, Star City.</p>
+
+      <div class="job-grid">
+        <!-- Job cards (7-8) -->
+        <div class="job-card">
+          <h3>Chef</h3>
+          <p><b>Salary:</b> ₹25,000 / month</p>
+          <p><b>Eligibility:</b> Diploma in Culinary Arts or 1+ year kitchen experience</p>
+          <button class="btn btn-primary" onclick="openJobForm('Chef','₹25,000/month','Diploma in Culinary Arts or 1+ yr experience')">Apply Now</button>
+        </div>
+
+        <div class="job-card">
+          <h3>Restaurant Manager</h3>
+          <p><b>Salary:</b> ₹35,000 / month</p>
+          <p><b>Eligibility:</b> Graduate + 2 years restaurant management experience</p>
+          <button class="btn btn-primary" onclick="openJobForm('Manager','₹35,000/month','Graduate + 2 yrs experience')">Apply Now</button>
+        </div>
+
+        <div class="job-card">
+          <h3>Waiter</h3>
+          <p><b>Salary:</b> ₹15,000 / month</p>
+          <p><b>Eligibility:</b> 12th Pass, good communication</p>
+          <button class="btn btn-primary" onclick="openJobForm('Waiter','₹15,000/month','12th Pass, good communication')">Apply Now</button>
+        </div>
+
+        <div class="job-card">
+          <h3>Cashier</h3>
+          <p><b>Salary:</b> ₹18,000 / month</p>
+          <p><b>Eligibility:</b> Basic computer and math skills</p>
+          <button class="btn btn-primary" onclick="openJobForm('Cashier','₹18,000/month','Basic computer & math skills')">Apply Now</button>
+        </div>
+
+        <div class="job-card">
+          <h3>Delivery Boy</h3>
+          <p><b>Salary:</b> ₹14,000 / month</p>
+          <p><b>Eligibility:</b> Valid driving license, bike required</p>
+          <button class="btn btn-primary" onclick="openJobForm('Delivery Boy','₹14,000/month','Valid driving license')">Apply Now</button>
+        </div>
+
+        <div class="job-card">
+          <h3>Receptionist</h3>
+          <p><b>Salary:</b> ₹16,000 / month</p>
+          <p><b>Eligibility:</b> Graduate, good communication</p>
+          <button class="btn btn-primary" onclick="openJobForm('Receptionist','₹16,000/month','Graduate, good communication')">Apply Now</button>
+        </div>
+
+        <div class="job-card">
+          <h3>Cleaner</h3>
+          <p><b>Salary:</b> ₹10,000 / month</p>
+          <p><b>Eligibility:</b> 10th Pass</p>
+          <button class="btn btn-primary" onclick="openJobForm('Cleaner','₹10,000/month','10th Pass')">Apply Now</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- JOB APPLY FORM POPUP -->
+  <div id="jobForm" class="modal">
+    <div class="modal-inner">
+      <button class="modal-close" onclick="closePopup()">✕</button>
+      <h3 id="jobTitle">Apply for</h3>
+      <p id="jobMeta" class="muted"></p>
+
+      <input id="applicantName" type="text" placeholder="Full Name" />
+      <input id="applicantEmail" type="email" placeholder="Email" />
+      <input id="applicantAddress" type="text" placeholder="Address" />
+      <input id="applicantMobile" type="tel" placeholder="Mobile Number" />
+      <button class="btn btn-primary" onclick="submitJobForm()">Submit Application</button>
+    </div>
+  </div>
+
+  <div id="jobThankyou" class="modal small">
+    <div class="modal-inner">
+      <h3>Application Received</h3>
+      <p>Thank you for applying! Your interview is scheduled on <strong id="interviewDate">12th November 2025</strong>.<br/>📍 Chandigarh, Sector 15, Star City, Delicious Bites.</p>
+      <button class="btn btn-outline" onclick="closeModal('jobThankyou')">Close</button>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>© <span id="year3"></span> Delicious Bites — All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

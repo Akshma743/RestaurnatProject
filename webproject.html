@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zest Bistro - Restaurant</title>
+  <style>
+    * {margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif;}
+    body {background-color: #fffaf3; color: #333;}
+
+    header {background: linear-gradient(135deg, #ff9d2f, #ff6126); color: white; text-align: center; padding: 60px 20px;}
+    header h1 {font-size: 3rem; letter-spacing: 1px;}
+    header p {margin-top: 10px; font-size: 1.2rem;}
+
+    nav {background: #222; display: flex; justify-content: center; gap: 20px; padding: 12px;}
+    nav a {color: white; text-decoration: none; font-weight: 500; transition: 0.3s;}
+    nav a:hover {color: #ff9d2f;}
+
+    section {padding: 60px 20px; max-width: 1100px; margin: auto;}
+    h2 {text-align: center; font-size: 2rem; color: #ff6126; margin-bottom: 30px;}
+
+    /* About */
+    #about {display: flex; flex-wrap: wrap; gap: 30px; align-items: center;}
+    #about img {width: 100%; max-width: 450px; border-radius: 15px;}
+    #about div {flex: 1;}
+
+    /* Menu */
+    #menu .menu-items {display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;}
+    .item {background: #fff; border-radius: 10px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: 0.3s;}
+    .item:hover {transform: translateY(-5px);}
+    .item h3 {color: #ff6126; margin-bottom: 8px;}
+    .item span {font-weight: bold;}
+
+    /* Gallery */
+    #gallery .images {display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;}
+    #gallery img {width: 100%; height: 180px; object-fit: cover; border-radius: 10px; transition: 0.3s;}
+    #gallery img:hover {transform: scale(1.05);}
+
+    /* Reservation */
+    form {display: grid; gap: 15px; max-width: 500px; margin: auto; background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);}
+    input, select, button {padding: 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem;}
+    button {background: #ff6126; color: white; border: none; cursor: pointer; transition: 0.3s;}
+    button:hover {background: #ff9d2f;}
+
+    /* Contact */
+    footer {background: #222; color: white; text-align: center; padding: 30px 10px;}
+    footer p {margin: 5px 0;}
+
+    @media(max-width:768px){
+      #about {flex-direction: column; text-align: center;}
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Zest Bistro</h1>
+    <p>Delicious • Modern • Fresh</p>
+  </header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#reservation">Reservation</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section id="about">
+    <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?q=80&w=800" alt="Restaurant interior">
+    <div>
+      <h2>About Us</h2>
+      <p>Welcome to Zest Bistro – where flavor meets passion! Our chefs craft exquisite dishes with fresh, locally sourced ingredients. Whether you're craving classic comfort or modern fusion, we’ve got something for every palate.</p>
+    </div>
+  </section>
+
+  <section id="menu">
+    <h2>Our Menu</h2>
+    <div class="menu-items">
+      <div class="item"><h3>Butter Chicken</h3><p>Rich creamy tomato gravy with tender chicken.</p><span>₹349</span></div>
+      <div class="item"><h3>Paneer Tikka</h3><p>Grilled cottage cheese cubes with spices.</p><span>₹249</span></div>
+      <div class="item"><h3>Veg Pasta</h3><p>Italian-style pasta with mixed vegetables.</p><span>₹299</span></div>
+      <div class="item"><h3>Chocolate Lava Cake</h3><p>Warm gooey chocolate-filled dessert.</p><span>₹179</span></div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <h2>Gallery</h2>
+    <div class="images">
+      <img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?q=80&w=800" alt="Food 1">
+      <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=800" alt="Food 2">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=800" alt="Food 3">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=800" alt="Food 4">
+    </div>
+  </section>
+
+  <section id="reservation">
+    <h2>Book a Table</h2>
+    <form id="reserveForm">
+      <input type="text" id="name" placeholder="Full Name" required>
+      <input type="tel" id="phone" placeholder="Phone Number" required>
+      <input type="date" id="date" required>
+      <input type="time" id="time" required>
+      <select id="guests">
+        <option value="1">1 Guest</option>
+        <option value="2">2 Guests</option>
+        <option value="3">3 Guests</option>
+        <option value="4">4 Guests</option>
+      </select>
+      <button type="submit">Confirm Reservation</button>
+    </form>
+  </section>
+
+  <footer id="contact">
+    <h2>Contact Us</h2>
+    <p>📍 123 Food Street, City Centre</p>
+    <p>📞 +91 98765 43210</p>
+    <p>✉️ hello@zestbistro.com</p>
+    <p>© 2025 Zest Bistro | Designed with ❤️</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById('reserveForm');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      alert('🎉 Reservation Confirmed! We look forward to serving you.');
+      form.reset();
+    });
+  </script>
+</body>
+</html>

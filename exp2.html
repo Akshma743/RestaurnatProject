@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Experiment - Simple Layout</title>
+</head>
+<body>
+
+<!-- TOP: only Table link -->
+<table border="1" width="100%" cellpadding="8" cellspacing="0">
+    <tr bgcolor="#f2f2f2">
+        <th>
+            <a href="file:///C:/Users/pc/AppData/Local/Microsoft/Windows/INetCache/IE/GOMDQNW1/table[1].html" target="_blank">
+                Open Table
+            </a>
+        </th>
+    </tr>
+</table>
+<br>
+
+<!-- MAIN LAYOUT: left form | center image | right media -->
+<table border="1" width="100%" cellpadding="10" cellspacing="0">
+    <tr>
+        <!-- LEFT: FORM -->
+        <td width="33%" valign="top">
+            <h3>Registration Form</h3>
+            <form>
+                Name:<br>
+                <input type="text" name="name"><br><br>
+
+                Email:<br>
+                <input type="email" name="email"><br><br>
+
+                Gender:<br>
+                <input type="radio" name="gender" value="male"> Male
+                <input type="radio" name="gender" value="female"> Female
+                <br><br>
+
+                Course:<br>
+                <select name="course">
+                    <option>BCA</option>
+                    <option>MCA</option>
+                    <option>B.Tech</option>
+                </select>
+                <br><br>
+
+                <input type="submit" value="Submit">
+            </form>
+        </td>
+
+        <!-- CENTER: IMAGE -->
+        <td width="34%" align="center" valign="top">
+            <h3>Image</h3>
+            <!-- Reliable image link -->
+            <img src="https://www.w3schools.com/html/img_girl.jpg" alt="Sample" width="260" height="auto">
+        </td>
+
+        <!-- RIGHT: AUDIO + VIDEO -->
+        <td width="33%" valign="top">
+            <h3>Media</h3>
+
+            <p><b>Audio:</b></p>
+            <audio controls>
+                <source src="https://www.w3schools.com/html/horse.ogg" type="audio/ogg">
+                <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+
+            <br><br>
+
+            <p><b>Video:</b></p>
+            <video width="260" controls>
+                <source src="https://www.w3schools.com/html/movie.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

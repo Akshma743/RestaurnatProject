@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Background Property Example</title>
+  <style>
+    /* Body ke liye ek fixed background image */
+    body {
+      background-image: url("https://picsum.photos/800/600"); /* Random image */
+      background-repeat: no-repeat; /* Image repeat nahi hogi */
+      background-size: cover; /* Image pura screen cover karegi */
+      background-attachment: fixed; /* Scroll karne par image fixed rahegi */
+      background-position: center; /* Image center me rahegi */
+      color: white;
+      font-family: Arial, sans-serif;
+      height: 150vh; /* Page ko scrollable banane ke liye thoda bada height */
+    }
+
+    /* Repeat wale example ke liye ek alag box */
+    .repeat-example {
+      background-image: url("https://picsum.photos/200");
+      background-repeat: repeat; /* Image baar-baar repeat hogi */
+      background-size: 200px 200px;
+      border: 3px solid white;
+      height: 300px;
+      width: 90%;
+      margin: 30px auto;
+      text-align: center;
+      line-height: 300px;
+      font-size: 20px;
+    }
+
+  </style>
+</head>
+<body>
+  <h1>🌈 CSS Background Property Example</h1>
+  <p>Scroll karke dekho — background image fixed rahegi! 👇</p>
+
+  <div class="repeat-example">
+    This box has repeating background image 🎨
+  </div>
+
+  <p style="text-align:center;">Keep scrolling... see how the background stays fixed!</p>
+</body>
+</html>

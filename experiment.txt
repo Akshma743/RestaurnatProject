@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HTML Complete Layout</title>
+</head>
+<body>
+
+<!-- Top Navigation with only Table Link -->
+<table border="1" width="100%" cellpadding="10" cellspacing="0">
+    <tr bgcolor="#f2f2f2">
+        <th><a href="file:///C:/Users/pc/Downloads/table.html" target="_blank">Table</a></th>
+    </tr>
+</table>
+
+<table border="1" width="100%" height="500px" cellspacing="0">
+    <tr>
+        <!-- Left: Form -->
+        <td width="25%" valign="top">
+            <h3>Registration Form</h3>
+            <form>
+                Name: <br><input type="text" name="name"><br><br>
+                Email: <br><input type="email" name="email"><br><br>
+                Gender: <br>
+                <input type="radio" name="gender"> Male 
+                <input type="radio" name="gender"> Female <br><br>
+                Course: <br>
+                <select>
+                    <option>BCA</option>
+                    <option>MCA</option>
+                    <option>B.Tech</option>
+                </select><br><br>
+                <input type="submit" value="Submit">
+            </form>
+        </td>
+
+        <!-- Center: Image Map -->
+        <td width="50%" align="center">
+            <h3>Image Mapping Example</h3>
+            <img src="https://www.w3schools.com/html/workplace.jpg" usemap="#workmap" alt="Workplace">
+
+            <map name="workmap">
+                <area shape="rect" coords="34,44,270,350" alt="Computer" href="https://www.computerhope.com/">
+                <area shape="rect" coords="290,172,333,250" alt="Phone" href="https://en.wikipedia.org/wiki/Telephone">
+                <area shape="circle" coords="337,300,44" alt="Coffee" href="https://en.wikipedia.org/wiki/Coffee">
+            </map>
+        </td>
+
+        <!-- Right: Multimedia -->
+        <td width="25%" valign="top">
+            <h3>Multimedia Section</h3>
+            
+            <p>Audio Example:</p>
+            <audio controls>
+                <!-- A different audio source than earlier -->
+                <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+            <br><br>
+            <p>Video Example:</p>
+            <!-- Updated video: KAMLEE (Official Audio) SARRB | Starboy X -->
+            <iframe width="200" height="150" src="https://www.youtube.com/embed/1y_UtBIT_bI" title="KAMLEE Official Audio" frameborder="0" allowfullscreen></iframe>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

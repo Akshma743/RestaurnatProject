@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>WebDev Experiment – HTML Only</title>
+</head>
+<body>
+  <h1>WebDev Experiment (Only HTML)</h1>
+  <p>Includes: Multimedia controls (audio/video), an image map, a links table, and a frame (iframe) — all in one HTML file and no CSS/JS.</p>
+
+  <!-- 1) MULTIMEDIA: Audio + Video -->
+  <h2>1) Multimedia Controls</h2>
+  <p><strong>Audio:</strong></p>
+  <audio controls>
+    <!-- Replace with local file if needed, e.g., audio/song.mp3 -->
+    <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <p><strong>Video:</strong></p>
+  <video controls width="480">
+    <!-- Replace with local file if needed, e.g., video/sample.mp4 -->
+    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <!-- 2) IMAGE MAP -->
+  <h2>2) Clickable Image Map</h2>
+  <p>Click any hotspot; the content will open in the frame below.</p>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Fronalpstock_big.jpg" alt="Landscape for image map demo" usemap="#demo-map" width="900" height="506">
+
+  <map name="demo-map">
+    <!-- Rectangle area -->
+    <area shape="rect" coords="80,60,360,220" href='data:text/html,<html><body><h2>Rectangle Hotspot</h2><p>You clicked the rectangular area.</p></body></html>' alt="Rect Area" target="contentFrame">
+    
+    <!-- Circle area -->
+    <area shape="circle" coords="520,180,90" href='data:text/html,<html><body><h2>Circle Hotspot</h2><p>You clicked the circular area.</p></body></html>' alt="Circle Area" target="contentFrame">
+
+    <!-- Polygon area (triangle) -->
+    <area shape="poly" coords="720,60,880,220,650,240" href='data:text/html,<html><body><h2>Polygon Hotspot</h2><p>You clicked the polygon area.</p></body></html>' alt="Polygon Area" target="contentFrame">
+  </map>
+
+  <!-- 3) TABLE WITH LINKS (targets the frame) -->
+  <h2>3) Table of Links (Opens in Frame)</h2>
+  <table border="1" cellpadding="6">
+    <tr>
+      <th>#</th>
+      <th>Topic</th>
+      <th>Open in Frame</th>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>About</td>
+      <td><a target="contentFrame" href='data:text/html,<html><body><h2>About this Page</h2><p>This single HTML file demonstrates audio/video, an image map, and a frame targeted by links.</p></body></html>'>Open</a></td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>HTML Tips</td>
+      <td><a target="contentFrame" href='data:text/html,<html><body><h2>Quick HTML Tips</h2><ol><li>Use semantic tags.</li><li>Add alt text for images.</li><li>Keep markup simple.</li></ol></body></html>'>Open</a></td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Sample Article</td>
+      <td><a target="contentFrame" href='data:text/html,<html><body><h2>Sample Article</h2><p>This small article is loaded via a data URL into the frame.</p></body></html>'>Open</a></td>
+    </tr>
+  </table>
+
+  <!-- 4) FRAME (iframe) WHERE LINKS & IMAGE MAP LOAD CONTENT -->
+  <h2>4) Frame</h2>
+  <iframe name="contentFrame" title="Content Frame" width="100%" height="320" srcdoc='<!DOCTYPE html><html><body><h2>Welcome</h2><p>Select a link from the table above or click a hotspot on the image map to load content here.</p></body></html>'></iframe>
+
+  <hr>
+  <p><small>Tip: Replace the audio/video source URLs and the data-URL content with your own for submission.</small></p>
+</body>
+</html>

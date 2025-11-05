@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Combined HTML Example</title>
+</head>
+<body>
+
+    <!-- Table at the Top -->
+    <table border="1" width="100%">
+        <tr>
+            <th><a href="#table-section">Go to Table</a></th>
+            <th>Column 2</th>
+            <th>Column 3</th>
+        </tr>
+        <tr>
+            <td>Row 1 Col 1</td>
+            <td>Row 1 Col 2</td>
+            <td>Row 1 Col 3</td>
+        </tr>
+        <tr>
+            <td>Row 2 Col 1</td>
+            <td>Row 2 Col 2</td>
+            <td>Row 2 Col 3</td>
+        </tr>
+    </table>
+
+    <br>
+
+    <div style="display: flex;">
+        <!-- Left Side: Form -->
+        <div style="width: 30%; padding: 10px;">
+            <h3>Form Section</h3>
+            <form>
+                Name: <input type="text" name="name"><br><br>
+                Email: <input type="email" name="email"><br><br>
+                Gender: 
+                <input type="radio" name="gender" value="male"> Male
+                <input type="radio" name="gender" value="female"> Female<br><br>
+                <input type="submit" value="Submit">
+            </form>
+        </div>
+
+        <!-- Center: Image Mapping -->
+        <div style="width: 40%; padding: 10px; text-align: center;">
+            <h3>Image Mapping</h3>
+            <img src="https://via.placeholder.com/300x200" alt="Sample Image" usemap="#imagemap">
+            <map name="imagemap">
+                <area shape="rect" coords="0,0,150,100" href="https://www.google.com" alt="Google">
+                <area shape="rect" coords="150,100,300,200" href="https://www.youtube.com" alt="YouTube">
+            </map>
+        </div>
+
+        <!-- Right Side: Multimedia -->
+        <div style="width: 30%; padding: 10px;">
+            <h3>Multimedia Section</h3>
+            <audio controls>
+                <source src="sample.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+            <br><br>
+            <video width="250" controls>
+                <source src="sample.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+
+    <br><br>
+
+    <!-- Another Table Section for Link -->
+    <h2 id="table-section">Detailed Table</h2>
+    <table border="1" width="100%">
+        <tr>
+            <th>Header 1</th>
+            <th>Header 2</th>
+            <th>Header 3</th>
+        </tr>
+        <tr>
+            <td>Data 1</td>
+            <td>Data 2</td>
+            <td>Data 3</td>
+        </tr>
+        <tr>
+            <td>Data 4</td>
+            <td>Data 5</td>
+            <td>Data 6</td>
+        </tr>
+    </table>
+
+</body>
+</html>

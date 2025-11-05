@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interactive Greeting Card</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(to right, #f8b195, #f67280, #c06c84);
+            color: #fff;
+            margin-top: 80px;
+        }
+        #card {
+            background-color: rgba(255, 255, 255, 0.15);
+            width: 400px;
+            height: 250px;
+            margin: auto;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: 0.4s;
+            padding: 20px;
+        }
+        #card:hover {
+            transform: scale(1.05);
+        }
+        #output, #message {
+            font-weight: bold;
+            margin-top: 25px;
+            color: #fff;
+        }
+        button {
+            background-color: #355c7d;
+            border: none;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            background-color: #6c5b7b;
+        }
+    </style>
+</head>
+<body>
+
+    <h2> Welcome to Your Interactive Greeting Card </h2>
+
+    <!-- Card area with mouse events -->
+    <div id="card" 
+         onmouseover="changeColor()" 
+         onmousemove="showQuote()">
+        Hover or Move your mouse here 
+    </div>
+
+    <p id="output"></p>
+
+    <hr style="margin:40px 0; border-color:white;">
+
+    <!-- Buttons with click and double-click events -->
+    <button onclick="showGreeting()" ondblclick="showThanks()">Click or Double Click Me </button>
+
+    <p id="message"></p>
+
+    <script>
+        
+        function changeColor() {
+            document.getElementById("output").innerHTML = " The card feels your presence!";
+        }
+
+      
+        const quotes = [
+            " Keep smiling, brighter days are ahead!",
+            " Believe in yourself — you’re doing great!",
+            " Every day is a fresh start, make it count!",
+            " You are stronger than you think!",
+            " Happiness blooms from within!"
+        ];
+
+        
+        function showQuote() {
+            let randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+            document.getElementById("output").innerHTML = randomQuote;
+        }
+
+        
+        function showGreeting() {
+            document.getElementById("message").innerHTML = 
+                " Have a wonderful day, Akshma! ";
+        }
+
+        
+        function showThanks() {
+            document.getElementById("message").innerHTML = 
+                "💖 Thank you for visiting this little greeting card! 💖";
+        }
+    </script>
+
+</body>
+</html>

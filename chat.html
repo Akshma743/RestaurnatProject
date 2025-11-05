@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HTML — Presentation (Akshma)</title>
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent:#6ee7b7; --muted:#9aa7bd; --glass: rgba(255,255,255,0.03);
+      --w:1200px; --h:700px; --pad:28px;
+    }
+    html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    body{background:linear-gradient(180deg,#071027 0%, #071c2f 100%);display:flex;align-items:center;justify-content:center;color:#e6eef6}
+    .deck{width:var(--w);height:var(--h);background:var(--card);border-radius:16px;padding:var(--pad);box-shadow:0 20px 60px rgba(2,6,23,0.7);position:relative;overflow:hidden}
+    .slide{width:100%;height:100%;display:none;flex-direction:column;gap:18px}
+    .slide.active{display:flex}
+    header{display:flex;align-items:center;gap:16px}
+    .logo{width:64px;height:64px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#60a5fa);display:flex;align-items:center;justify-content:center;font-weight:700;color:#042;box-shadow:0 6px 18px rgba(6,12,40,0.6)}
+    h1{margin:0;font-size:34px}
+    h2{margin:0;font-size:26px}
+    p{margin:0;color:var(--muted)}
+    .content{display:flex;gap:28px;align-items:flex-start}
+    .left{flex:1}
+    .right{width:340px;background:var(--glass);padding:18px;border-radius:12px;color:#dbeaf0}
+    ul{padding-left:18px}
+    li{margin:8px 0}
+    .footer{position:absolute;left:var(--pad);right:var(--pad);bottom:var(--pad);display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:14px}
+    .controls{display:flex;gap:8px}
+    button{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);padding:8px 12px;border-radius:8px;cursor:pointer}
+    .progress{height:6px;background:rgba(255,255,255,0.05);border-radius:6px;overflow:hidden;width:360px}
+    .bar{height:100%;background:linear-gradient(90deg,var(--accent),#60a5fa);width:0%}
+    .big-code{background:#021026;padding:12px;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,monospace;font-size:14px;color:#bfeadf;overflow:auto}
+    .note{font-size:13px;color:#9fb4c8;margin-top:10px}
+    .center{display:flex;align-items:center;justify-content:center;height:100%}
+    .title-slide h1{font-size:44px}
+    .kbd{background:rgba(255,255,255,0.05);padding:6px 8px;border-radius:6px;font-weight:600}
+    @media (max-width:1300px){:root{--w:960px;--h:640px}}
+    @media (max-width:980px){body{padding:20px} .deck{width:100%;height:680px}}
+  </style>
+</head>
+<body>
+  <div class="deck" id="deck">
+    <!-- Slide 1: Title -->
+    <section class="slide title-slide active" data-notes="Introduce self, explain goal: give clear HTML basics + examples + live demo. Mention time limit and ask questions at end.">
+      <header>
+        <div class="logo">HTML</div>
+        <div>
+          <h1>HTML — Basics to Practical</h1>
+          <p>Akshma Sharma • MCAT / CU Presentation • Quick, clear & demo-friendly</p>
+        </div>
+      </header>
+      <div class="center">
+        <div style="text-align:center">
+          <h2>What is HTML?</h2>
+          <p class="note">HyperText Markup Language — structure of web pages using elements (tags). We'll cover structure, common tags, forms, semantics, multimedia, layout, and accessibility.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 2: Outline -->
+    <section class="slide" data-notes="Run through agenda quickly so audience knows flow. Say there will be live code examples.">
+      <header><div class="logo">▶</div><div><h2>Today's Roadmap</h2><p>Short roadmap for the talk</p></div></header>
+      <div class="content">
+        <div class="left">
+          <ul>
+            <li>HTML document structure</li>
+            <li>Essential tags: headings, paragraphs, links, images</li>
+            <li>Forms & inputs</li>
+            <li>Semantic HTML & accessibility</li>
+            <li>Layout basics: Flexbox & Grid (intro)</li>
+            <li>Best practices & resources</li>
+          </ul>
+        </div>
+        <aside class="right">
+          <strong>Tip</strong>
+          <p class="note">Use live demo: open this file in browser and use DevTools to inspect elements — that's the best way to learn.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Slide 3: Document Structure -->
+    <section class="slide" data-notes="Explain doctype, html/head/body, meta tags, title, linking CSS and JS. Show minimal template.">
+      <header><div class="logo">📄</div><div><h2>HTML Document Structure</h2><p>Small template</p></div></header>
+      <div class="content">
+        <div class="left">
+          <div class="big-code">&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Page Title&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;!-- content --&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+          </div>
+        </div>
+        <aside class="right">
+          <strong>Speaker note</strong>
+          <p class="note">Explain why doctype & meta viewport matter (responsive, consistent rendering).</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Slide 4: Common Elements -->
+    <section class="slide" data-notes="Show examples: headings, p, a, img, lists, code. Quick demo of attributes like href, alt, src." >
+      <header><div class="logo">✍️</div><div><h2>Common HTML Elements</h2><p>Tags you'll use every day</p></div></header>
+      <div class="content">
+        <div class="left">
+          <ul>
+            <li>&lt;h1&gt; to &lt;h6&gt; — headings</li>
+            <li>&lt;p&gt; — paragraph</li>
+            <li>&lt;a href="..."&gt; — links</li>
+            <li>&lt;img src="..." alt="..."&gt; — images (always include alt)</li>
+            <li>&lt;ul&gt; / &lt;ol&gt; / &lt;li&gt; — lists</li>
+            <li>&lt;pre&gt; / &lt;code&gt; — code blocks</li>
+          </ul>
+        </div>
+        <aside class="right">
+          <strong>Live tip</strong>
+          <p class="note">Show DevTools: edit text & attributes live — it updates immediately.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Slide 5: Links & Images -->
+    <section class="slide" data-notes="Explain absolute vs relative links, target=_blank, download, and image alt + srcset basics.">
+      <header><div class="logo">🔗</div><div><h2>Links & Images</h2><p>Practical attributes</p></div></header>
+      <div class="content">
+        <div class="left">
+          <p><strong>Link:</strong> &lt;a href="https://example.com" target="_blank"&gt;Visit&lt;/a&gt;</p>
+          <p><strong>Image:</strong> &lt;img src="photo.jpg" alt="description" width="300"&gt;</p>
+          <p class="note">Use <code>alt</code> for accessibility; use responsive images with <code>srcset</code>.</p>
+        </div>
+        <aside class="right">
+          <strong>Accessibility note</strong>
+          <p class="note">Screen readers use alt text — always include meaningful alt.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Slide 6: Forms -->
+    <section class="slide" data-notes="Explain forms, inputs, types, labels, required, placeholder, name attribute, and simple validation." >
+      <header><div class="logo">📝</div><div><h2>Forms & Inputs</h2><p>Collect user data</p></div></header>
+      <div class="content">
+        <div class="left">
+          <div class="big-code">&lt;form action="/submit" method="post"&gt;
+  &lt;label&gt;Name: &lt;input type="text" name="name" required&gt;&lt;/label&gt;
+  &lt;label&gt;Email: &lt;input type="email" name="email" required&gt;&lt;/label&gt;
+  &lt;button type="submit"&gt;Send&lt;/button&gt;
+&lt;/form&gt;
+          </div>
+        </div>
+        <aside class="right">
+          <strong>Quick tip</strong>
+          <p class="note">Use <code>label</code> for better UX and accessibility; use type attributes for built-in validation.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Slide 7: Semantic HTML & Accessibility -->
+    <section class="slide" data-notes="Explain semantic tags: header, nav, main, article, section, aside, footer; and ARIA basics." >
+      <header><div class="logo">⚖️</div><div><h2>Semantic HTML & Accessibility</h2><p>Structure that helps users & search engines</p></div></header>
+      <div class="content">
+        <div class="left">
+          <ul>
+            <li>&lt;header&gt;, &lt;nav&gt;, &lt;main&gt;, &lt;article&gt;, &lt;section&gt;, &lt;aside&gt;, &lt;footer&gt;</li>
+            <li>Use semantic tags for better SEO & screen reader support</li>
+            <li>ARIA: use when native elements don't provide semantics</li>
+          </ul>
+        </div>
+        <aside class="right">
+          <strong>Speaker note</strong>
+          <p class="note">Give short demo: change &lt;div&gt; to &lt;nav&gt; and show difference with accessibility tools.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Slide 8: Multimedia & Embeds -->
+    <section class="slide" data-notes="Show audio/video tags and iframe for embedding. Mention cross-origin and performance tips." >
+      <header><div class="logo">🎬</div><div><h2>Multimedia & Embeds</h2><p>Video, audio & iframes</p></div></header>
+      <div class="content">
+        <div class="left">
+          <p>&lt;video controls src="video.mp4"&gt;Your browser doesn't support video.&lt;/video&gt;</p>
+          <p>&lt;audio controls src="sound.mp3"&gt;Your browser doesn't support audio.&lt;/audio&gt;</p>
+          <p>&lt;iframe src="https://www.youtube.com/embed/..." title="YouTube video"&gt;&lt;/iframe&gt;</p>
+        </div>
+        <aside class="right">
+          <strong>Performance tip</strong>
+          <p class="note">Lazy-load iframes or use placeholders to improve page speed.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Slide 9: Layout basics -->
+    <section class="slide" data-notes="Introduce Flexbox and Grid with simple examples. Demo one small layout live." >
+      <header><div class="logo">🧩</div><div><h2>Layout Basics</h2><p>Flexbox & Grid (Intro)</p></div></header>
+      <div class="content">
+        <div class="left">
+          <p><strong>Flexbox:</strong> one-dimensional layout; good for navs, rows, columns.</p>
+          <div class="big-code">.container{display:flex;gap:12px}
+.item{flex:1}
+          </div>
+          <p><strong>Grid:</strong> two-dimensional layout; great for complex pages.</p>
+          <div class="big-code">.grid{display:grid;grid-template-columns:1fr 2fr;gap:16px}</div>
+        </div>
+        <aside class="right">
+          <strong>Live demo idea</strong>
+          <p class="note">Open CodePen or DevTools and change flex-direction to see behavior.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Slide 10: Best Practices & SEO -->
+    <section class="slide" data-notes="Talk about clean HTML, meta tags for SEO, descriptive titles, headings, and alt text." >
+      <header><div class="logo">⭐</div><div><h2>Best Practices & SEO</h2><p>Small checklist</p></div></header>
+      <div class="content">
+        <div class="left">
+          <ul>
+            <li>Meaningful title & meta description</li>
+            <li>Semantic tags and proper heading order</li>
+            <li>Descriptive <code>alt</code> and link text</li>
+            <li>Minimize inline styles, keep HTML semantic</li>
+          </ul>
+        </div>
+        <aside class="right">
+          <strong>Pro tip</strong>
+          <p class="note">Use Lighthouse (DevTools) to check accessibility & SEO scores during demo.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Slide 11: Mini Quiz -->
+    <section class="slide" data-notes="Quick 3-question quiz to engage audience. Reveal answers after they attempt." >
+      <header><div class="logo">❓</div><div><h2>Quick Quiz</h2><p>Try these</p></div></header>
+      <div class="content">
+        <div class="left">
+          <ol>
+            <li>Which tag adds a CSS file to a page?</li>
+            <li>Which attribute is required for &lt;img&gt; accessibility?</li>
+            <li>What tag is best for a site navigation block?</li>
+          </ol>
+        </div>
+        <aside class="right">
+          <strong>Answers</strong>
+          <p class="note">&lt;link rel="stylesheet" href="..."&gt; , <code>alt</code> , <code>&lt;nav&gt;</code></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Slide 12: Resources & Closing -->
+    <section class="slide" data-notes="Share learning resources and next steps. Invite questions and offer to share slides." >
+      <header><div class="logo">📚</div><div><h2>Resources & Next Steps</h2><p>Where to learn more</p></div></header>
+      <div class="content">
+        <div class="left">
+          <ul>
+            <li>MDN Web Docs (HTML reference)</li>
+            <li>W3Schools & freeCodeCamp (practice)</li>
+            <li>Try live coding on CodePen / JSFiddle</li>
+          </ul>
+        </div>
+        <aside class="right">
+          <strong>Contact</strong>
+          <p class="note">Akshma — ready to share slides as HTML or PDF. Ask for edits: examples, time, or focus areas.</p>
+        </aside>
+      </div>
+    </section>
+
+    <div class="footer">
+      <div>Use ← & → or click buttons</div>
+      <div style="display:flex;align-items:center;gap:12px"><div class="controls"><button id="prev">◀ Prev</button><button id="next">Next ▶</button></div>
+      <div class="progress"><div class="bar" id="bar"></div></div></div>
+    </div>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let idx = 0;
+    const bar = document.getElementById('bar');
+    function show(i){
+      slides.forEach(s=>s.classList.remove('active'));
+      slides[i].classList.add('active');
+      idx = i;
+      bar.style.width = ((i+1)/slides.length*100) + '%';
+      history.replaceState(null,'',`#slide=${i+1}`);
+    }
+    document.getElementById('next').addEventListener('click',()=>show(Math.min(idx+1,slides.length-1)));
+    document.getElementById('prev').addEventListener('click',()=>show(Math.max(idx-1,0)));
+    document.addEventListener('keydown',e=>{
+      if(e.key==='ArrowRight') show(Math.min(idx+1,slides.length-1));
+      if(e.key==='ArrowLeft') show(Math.max(idx-1,0));
+    });
+    // open with hash
+    const m = location.hash.match(/slide=(\d+)/);
+    if(m) show(Math.max(0,Math.min(slides.length-1, parseInt(m[1],10)-1)));
+    else show(0);
+  </script>
+</body>
+</html>

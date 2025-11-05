@@ -1,0 +1,71 @@
+
+
+body {
+    background-color: pink;  
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+table {
+    border-collapse: collapse;
+    margin: 20px auto;
+    width: 70%;
+   
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+tr{
+color:green;
+}
+
+th, td {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+th {
+    background-color: #1a73e8;
+    color: white;
+    font-weight: bold;
+}
+h1 {
+    color: #1a73e8;   
+    text-align: center;
+    margin-bottom: 20px;
+}
+h2{
+color:grey;
+font-family:Arial;
+text-align:center;
+}
+
+input {
+  padding: 8px;
+  border: 1px solid green;
+}
+form {
+  width: 400px;
+ 
+  padding: 20px;
+  border: 1px
+}
+marquee{
+color:Brown;
+}
+form label {
+    
+    margin-top: 10px;
+    font-weight: bold;
+    color: #444;
+}
+
+
+input[type="submit"],
+input[type="reset"] {
+    margin-right: 130px; 
+}
+
+
